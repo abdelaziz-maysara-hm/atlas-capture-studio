@@ -1,0 +1,353 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:AtlasCaptureStudio.ViewModels"
+                    xmlns:controls="clr-namespace:AtlasCaptureStudio.Controls">
+
+    <DataTemplate DataType="{x:Type vm:ScreenshotViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Capture" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <UniformGrid Columns="3">
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="Area" Style="{StaticResource MutedText}" /><ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" /></StackPanel>
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="Delay" Style="{StaticResource MutedText}" /><ComboBox ItemsSource="{Binding Delays}" SelectedItem="{Binding Delay}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Format" Style="{StaticResource MutedText}" /><ComboBox ItemsSource="{Binding Formats}" SelectedItem="{Binding Format}" /></StackPanel>
+                        </UniformGrid>
+                        <CheckBox Content="Copy to clipboard" IsChecked="{Binding CopyToClipboard}" Margin="0,12,0,0" />
+                        <Button Content="Capture" Style="{StaticResource PrimaryButton}" Margin="0,14,0,0" HorizontalAlignment="Left" Command="{Binding CaptureCommand}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Height="280">
+                    <Image Source="{Binding Preview}" Stretch="Uniform" />
+                </Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ScreenRecorderViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="Preset" Style="{StaticResource MutedText}" /><ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding Preset}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Target" Style="{StaticResource MutedText}" /><ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}" /></StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="{Binding PresetDescription}" Style="{StaticResource MutedText}" Margin="0,8,0,8" />
+                        <DockPanel Margin="0,4,0,8">
+                            <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshDevicesCommand}" />
+                            <ComboBox ItemsSource="{Binding Windows}" DisplayMemberPath="Title" SelectedItem="{Binding SelectedWindow}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" Content="Pick region" Style="{StaticResource SecondaryButton}" Command="{Binding PickRegionCommand}" />
+                            <TextBlock Text="{Binding RegionText}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox Content="System audio" IsChecked="{Binding SystemAudio}" />
+                            <CheckBox Content="Microphone" IsChecked="{Binding Microphone}" />
+                        </StackPanel>
+                        <UniformGrid Columns="2" Margin="0,8,0,0">
+                            <ComboBox Margin="0,0,8,0" ItemsSource="{Binding Outputs}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedOutput}" />
+                            <ComboBox ItemsSource="{Binding Mics}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedMic}" />
+                        </UniformGrid>
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <Button Content="Record" Style="{StaticResource PrimaryButton}" Command="{Binding RecordCommand}" />
+                            <Button Content="Stop and save" Style="{StaticResource SecondaryButton}" Command="{Binding StopCommand}" />
+                            <Button Content="Discard" Style="{StaticResource SecondaryButton}" Command="{Binding DiscardCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:GifRecorderViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding RegionText}" />
+                        <Button Content="Select region" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,8,0,12" Command="{Binding PickRegionCommand}" />
+                        <UniformGrid Columns="3">
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="FPS" Style="{StaticResource MutedText}" /><TextBox Text="{Binding FramesPerSecond}" /></StackPanel>
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="Max width" Style="{StaticResource MutedText}" /><TextBox Text="{Binding MaxWidth}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Loop (0 = infinite)" Style="{StaticResource MutedText}" /><TextBox Text="{Binding LoopCount}" /></StackPanel>
+                        </UniformGrid>
+                        <Button Content="Record GIF" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" Command="{Binding RecordCommand}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Height="240"><Image Source="{Binding Preview}" Stretch="Uniform" /></Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ClipboardHistoryViewModel}">
+        <DockPanel Margin="28">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,12" />
+                <DockPanel Margin="0,0,0,12">
+                    <CheckBox DockPanel.Dock="Right" Content="Pause monitoring" IsChecked="{Binding Paused}" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Content="Clear all" Style="{StaticResource SecondaryButton}" Command="{Binding ClearAllCommand}" />
+                    <TextBox Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+            </StackPanel>
+            <controls:ToolStatusBar DockPanel.Dock="Bottom" />
+            <ListBox ItemsSource="{Binding Items}" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                            <DockPanel>
+                                <Image DockPanel.Dock="Left" Width="72" Height="48" Margin="0,0,12,0" Source="{Binding Thumbnail}" Stretch="Uniform" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Copy" Style="{StaticResource SecondaryButton}" Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+                                    <Button Content="Paste" Style="{StaticResource PrimaryButton}" Command="{Binding DataContext.PasteCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+                                    <Button Content="Pin" Style="{StaticResource SecondaryButton}" Command="{Binding DataContext.PinCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Preview}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Pinned, StringFormat=Pinned: {0}}" Style="{StaticResource MutedText}" FontSize="11" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:SoundRecorderViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Button Content="Refresh devices" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Command="{Binding RefreshDevicesCommand}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                            <CheckBox Content="Microphone" IsChecked="{Binding Microphone}" />
+                            <CheckBox Content="System audio" IsChecked="{Binding SystemAudio}" />
+                        </StackPanel>
+                        <ComboBox Margin="0,0,0,8" ItemsSource="{Binding Mics}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedMic}" />
+                        <ComboBox Margin="0,0,0,8" ItemsSource="{Binding Outputs}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedOutput}" />
+                        <TextBlock Text="Save as" Style="{StaticResource MutedText}" />
+                        <ComboBox ItemsSource="{Binding Formats}" SelectedItem="{Binding Format}" Margin="0,4,0,12" />
+                        <TextBlock Text="Input level" Style="{StaticResource MutedText}" />
+                        <ProgressBar Height="14" Minimum="0" Maximum="100" Value="{Binding Level}" Margin="0,6,0,12" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Record" Style="{StaticResource PrimaryButton}" Command="{Binding RecordCommand}" />
+                            <Button Content="Stop" Style="{StaticResource SecondaryButton}" Command="{Binding StopCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:OcrViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860" controls:FileDrop.Command="{Binding OpenFilesCommand}">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}" MinHeight="80">
+                    <StackPanel>
+                        <TextBlock Text="Drop an image here" FontWeight="SemiBold" />
+                        <DockPanel Margin="0,10,0,0">
+                            <Button DockPanel.Dock="Right" Content="Capture region" Style="{StaticResource SecondaryButton}" Command="{Binding RegionCommand}" />
+                            <Button DockPanel.Dock="Right" Content="Browse" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFilesCommand}" />
+                            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Height="180"><Image Source="{Binding Preview}" Stretch="Uniform" /></Border>
+                <TextBox Text="{Binding Extracted, Mode=OneWay}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120" IsReadOnly="True" />
+                <TextBlock Text="{Binding Engine}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                <Button Content="Copy Text" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Command="{Binding CopyTextCommand}" />
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ColorPickerViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left" Width="72" Height="72" Margin="0,0,16,0" Background="{Binding Swatch}" CornerRadius="12" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" />
+                        <Image DockPanel.Dock="Right" Width="150" Height="150" Source="{Binding Magnifier}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                        <StackPanel>
+                            <TextBlock Text="{Binding Hex}" FontSize="22" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Rgb}" Margin="0,6,0,0" />
+                            <TextBlock Text="{Binding Hsl}" />
+                            <TextBlock Text="{Binding Hsv}" />
+                            <TextBlock Text="{Binding Cmyk}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Button Content="Start eyedropper" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleLiveCommand}" />
+                                <Button Content="Copy HEX" Style="{StaticResource SecondaryButton}" Command="{Binding CopyHexCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ItemsControl ItemsSource="{Binding Recent}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" Margin="0,0,8,8" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding DataContext.UseRecentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ScrollingCaptureViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860" controls:FileDrop.Command="{Binding AddFilesCommand}">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Drop images to stitch, or capture a region." Style="{StaticResource MutedText}" />
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="Pick region" Style="{StaticResource SecondaryButton}" Command="{Binding PickRegionCommand}" />
+                            <Button Content="Snap frame" Style="{StaticResource SecondaryButton}" Command="{Binding SnapCommand}" />
+                            <Button Content="Add images" Style="{StaticResource SecondaryButton}" Command="{Binding AddFilesCommand}" />
+                            <Button Content="Stitch" Style="{StaticResource PrimaryButton}" Command="{Binding StitchCommand}" />
+                            <Button Content="Clear" Style="{StaticResource SecondaryButton}" Command="{Binding ClearFramesCommand}" />
+                        </WrapPanel>
+                        <DockPanel Margin="0,12,0,0">
+                            <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshWindowsCommand}" />
+                            <Button DockPanel.Dock="Right" Content="Auto scroll" Style="{StaticResource PrimaryButton}" Command="{Binding AutoCommand}" />
+                            <ComboBox ItemsSource="{Binding Windows}" DisplayMemberPath="Title" SelectedItem="{Binding SelectedWindow}" />
+                        </DockPanel>
+                        <TextBlock Text="Max scroll steps" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding MaxSteps}" Width="80" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+                <ListBox ItemsSource="{Binding Frames}" Height="90" Background="{DynamicResource InputBrush}" />
+                <Border Style="{StaticResource Card}" Height="220" Margin="0,12,0,0"><Image Source="{Binding Preview}" Stretch="Uniform" /></Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:AnnotateViewModel}">
+        <Grid Margin="28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel controls:FileDrop.Command="{Binding OpenFilesCommand}">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,10" />
+                <WrapPanel>
+                    <ComboBox Width="140" Margin="0,0,8,8" ItemsSource="{Binding Tools}" SelectedItem="{Binding Tool}" />
+                    <ComboBox Width="120" Margin="0,0,8,8" ItemsSource="{Binding Colors}" SelectedItem="{Binding Color}" />
+                    <TextBox Width="160" Margin="0,0,8,8" Text="{Binding CalloutText, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Content="Open" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFilesCommand}" />
+                    <Button Content="Undo" Style="{StaticResource SecondaryButton}" Command="{Binding UndoCommand}" />
+                    <Button Content="Redo" Style="{StaticResource SecondaryButton}" Command="{Binding RedoCommand}" />
+                    <ComboBox Width="90" Margin="0,0,8,8" ItemsSource="{Binding Formats}" SelectedItem="{Binding ExportFormat}" />
+                    <Button Content="Export" Style="{StaticResource PrimaryButton}" Command="{Binding ExportCommand}" />
+                </WrapPanel>
+            </StackPanel>
+            <controls:PixelCanvas Grid.Row="1" Margin="0,8,0,0" Source="{Binding Preview}" PenMode="{Binding PenMode}" CommitCommand="{Binding ApplyCommand}" />
+            <controls:ToolStatusBar Grid.Row="2" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:VideoGifViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+            <StackPanel MaxWidth="860" controls:FileDrop.Command="{Binding OpenFilesCommand}">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding VideoName}" FontWeight="SemiBold" />
+                        <Button Content="Browse video" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,8,0,12" Command="{Binding OpenFilesCommand}" />
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,12,8"><TextBlock Text="Start (seconds)" Style="{StaticResource MutedText}" /><TextBox Text="{Binding StartSeconds}" /></StackPanel>
+                            <StackPanel Margin="0,0,0,8"><TextBlock Text="End (seconds)" Style="{StaticResource MutedText}" /><TextBox Text="{Binding EndSeconds}" /></StackPanel>
+                            <StackPanel Margin="0,0,12,0"><TextBlock Text="FPS" Style="{StaticResource MutedText}" /><TextBox Text="{Binding FramesPerSecond}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Width" Style="{StaticResource MutedText}" /><TextBox Text="{Binding MaxWidth}" /></StackPanel>
+                        </UniformGrid>
+                        <Button Content="Convert to GIF" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" Command="{Binding ConvertCommand}" />
+                    </StackPanel>
+                </Border>
+                <controls:ToolStatusBar />
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:AlwaysOnTopViewModel}">
+        <DockPanel Margin="28">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Blurb}" Style="{StaticResource MutedText}" Margin="0,6,0,12" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="Refresh" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCommand}" />
+                    <Button Content="Restore all" Style="{StaticResource PrimaryButton}" Command="{Binding RestoreAllCommand}" />
+                </StackPanel>
+            </StackPanel>
+            <controls:ToolStatusBar DockPanel.Dock="Bottom" />
+            <ListBox ItemsSource="{Binding Windows}" Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,4">
+                            <Button DockPanel.Dock="Right" Content="Toggle pin" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                    CommandParameter="{Binding}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" />
+                                <TextBlock Text="{Binding Pinned, StringFormat=Pinned: {0}}" Style="{StaticResource MutedText}" FontSize="11" />
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:RedactViewModel}">
+        <Grid Margin="28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel controls:FileDrop.Command="{Binding OpenFilesCommand}">
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold" />
+                <Border Background="{DynamicResource WarningBrush}" CornerRadius="8" Padding="12" Margin="0,8,0,8">
+                    <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" Foreground="{DynamicResource WarningTextBrush}" />
+                </Border>
+                <WrapPanel>
+                    <ComboBox Width="150" Margin="0,0,8,8" ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" />
+                    <TextBlock Text="Strength" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <TextBox Width="60" Margin="0,0,8,8" Text="{Binding Strength}" />
+                    <Button Content="Open" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFilesCommand}" />
+                    <Button Content="Undo" Style="{StaticResource SecondaryButton}" Command="{Binding UndoCommand}" />
+                    <Button Content="Export PNG" Style="{StaticResource PrimaryButton}" Command="{Binding ExportCommand}" />
+                </WrapPanel>
+            </StackPanel>
+            <controls:PixelCanvas Grid.Row="1" Margin="0,8,0,0" Source="{Binding Preview}" CommitCommand="{Binding ApplyCommand}" />
+            <controls:ToolStatusBar Grid.Row="2" />
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

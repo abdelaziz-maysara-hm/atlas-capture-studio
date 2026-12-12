@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgBrush" Color="#0E1116" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#0B0E13" />
+    <SolidColorBrush x:Key="CardBrush" Color="#171B22" />
+    <SolidColorBrush x:Key="InputBrush" Color="#10141A" />
+    <SolidColorBrush x:Key="CanvasBrush" Color="#0A0D12" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#2A3140" />
+    <SolidColorBrush x:Key="TextBrush" Color="#E8EDF5" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#93A0B4" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#4C8DFF" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#07101F" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#1B2A4A" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#222836" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#F07178" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#3A2E14" />
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#F3D7A1" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#7DCEA0" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#171B22" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#E8EDF5" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#171B22" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#E8EDF5" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#4C8DFF" />
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF" />
+</ResourceDictionary>

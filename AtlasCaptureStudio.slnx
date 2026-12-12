@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AtlasCaptureStudio.Core/AtlasCaptureStudio.Core.csproj" />
+    <Project Path="src/AtlasCaptureStudio.App/AtlasCaptureStudio.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AtlasCaptureStudio.Tests/AtlasCaptureStudio.Tests.csproj" />
+  </Folder>
+</Solution>

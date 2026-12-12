@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AtlasCaptureStudio.Core</RootNamespace>
+    <AssemblyName>AtlasCaptureStudio.Core</AssemblyName>
+    <Description>Testable capture, color, clipboard, annotation, and FFmpeg command logic for Atlas Capture Studio.</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 2.1.11 is Apache-2.0. 3.x uses the Six Labors Split License, which this app does not use. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="2.1.11" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="Colourful" Version="3.2.0" />
+  </ItemGroup>
+</Project>
