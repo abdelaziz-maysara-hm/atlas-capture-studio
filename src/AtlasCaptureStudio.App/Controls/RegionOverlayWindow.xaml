@@ -1,0 +1,18 @@
+<Window x:Class="AtlasCaptureStudio.Controls.RegionOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#01000000"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="True"
+        Cursor="Cross"
+        Title="Select a region">
+    <Canvas x:Name="Root" Background="#66080C12">
+        <Border x:Name="Selection" BorderBrush="#F4F7FB" BorderThickness="2" Background="#223B82F6" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="SizeLabel" Margin="8,4" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" />
+        </Border>
+        <TextBlock Text="Drag a region. Enter confirms. Esc cancels." Foreground="White" FontSize="16" Canvas.Left="24" Canvas.Top="24" />
+    </Canvas>
+</Window>
